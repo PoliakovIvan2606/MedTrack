@@ -1,0 +1,10 @@
+2025/09/30 15:26:50 read file config
+2025/09/30 15:26:50 Start server....
+time="2025-09-30T15:27:06+03:00" level=error msg="map[FirstName:обязательное поле]"
+time="2025-09-30T15:27:14+03:00" level=error msg="map[FirstName:обязательное поле]"
+time="2025-09-30T15:27:18+03:00" level=error msg="repo.Patient.GetById: not found patient"
+time="2025-09-30T15:27:20+03:00" level=info msg="repo.Patient.GetById: Get patient id: 1, first_name: Ivan"
+time="2025-09-30T15:27:28+03:00" level=info msg="repo.Patient.GetById: Get patient id: 1, first_name: Ivan"
+time="2025-09-30T15:27:29+03:00" level=info msg="repo.Patient.GetById: Get patient id: 1, first_name: Ivan"
+signal: interrupt
+make: *** [run] Error 1

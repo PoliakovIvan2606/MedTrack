@@ -1,0 +1,7 @@
+BEGIN;
+
+DROP TABLE IF EXISTS public.patients CASCADE;
+DROP TABLE IF EXISTS public.doctors CASCADE;
+
+COMMIT;
+

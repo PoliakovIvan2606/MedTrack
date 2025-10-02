@@ -1,0 +1,354 @@
+definitions:
+  apperror.AppError:
+    properties:
+      code:
+        description: "DeveloperMessage string \t `json:\"developer_message,omitempty\"`"
+        type: string
+      errors: {}
+      message:
+        type: string
+    type: object
+  models.Doctor:
+    properties:
+      first_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      id:
+        type: integer
+      last_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      middle_name:
+        maxLength: 50
+        type: string
+    required:
+    - first_name
+    - last_name
+    type: object
+  models.DtoDoctor:
+    properties:
+      first_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      last_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      middle_name:
+        maxLength: 50
+        type: string
+    required:
+    - first_name
+    - last_name
+    type: object
+  models.DtoPatient:
+    properties:
+      birthday:
+        type: string
+      first_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      gender:
+        enum:
+        - male
+        - female
+        type: string
+      height:
+        maximum: 250
+        minimum: 30
+        type: integer
+      last_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      middle_name:
+        maxLength: 50
+        type: string
+      weight:
+        maximum: 300
+        minimum: 3
+        type: integer
+    required:
+    - birthday
+    - first_name
+    - gender
+    - height
+    - last_name
+    - weight
+    type: object
+  models.Patient:
+    properties:
+      birthday:
+        type: string
+      created_at:
+        type: string
+      first_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      gender:
+        enum:
+        - male
+        - female
+        type: string
+      height:
+        maximum: 250
+        minimum: 30
+        type: integer
+      id:
+        type: integer
+      last_name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      middle_name:
+        maxLength: 50
+        type: string
+      updated_at:
+        type: string
+      weight:
+        maximum: 300
+        minimum: 3
+        type: integer
+    required:
+    - birthday
+    - first_name
+    - gender
+    - height
+    - last_name
+    - weight
+    type: object
+info:
+  contact: {}
+paths:
+  /doctor/:
+    post:
+      consumes:
+      - application/json
+      description: Create a new doctor
+      parameters:
+      - description: Doctor data
+        in: body
+        name: doctor
+        required: true
+        schema:
+          $ref: '#/definitions/models.DtoDoctor'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Doctor'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Create doctor
+      tags:
+      - doctors
+  /doctor/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete doctor by ID
+      parameters:
+      - description: Doctor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Delete doctor
+      tags:
+      - doctors
+    get:
+      consumes:
+      - application/json
+      description: Returns a single doctor by ID
+      parameters:
+      - description: Doctor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Doctor'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Get doctor by ID
+      tags:
+      - doctors
+    put:
+      consumes:
+      - application/json
+      description: Update doctor by ID
+      parameters:
+      - description: Doctor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated doctor data
+        in: body
+        name: doctor
+        required: true
+        schema:
+          $ref: '#/definitions/models.DtoDoctor'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Doctor'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Update doctor
+      tags:
+      - doctors
+  /patient/:
+    post:
+      consumes:
+      - application/json
+      description: Create a new patient
+      parameters:
+      - description: Patient data
+        in: body
+        name: patient
+        required: true
+        schema:
+          $ref: '#/definitions/models.DtoPatient'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Patient'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Create patient
+      tags:
+      - patients
+  /patient/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Delete patient
+      tags:
+      - patients
+    get:
+      consumes:
+      - application/json
+      description: Returns a single patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Patient'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Get patient by ID
+      tags:
+      - patients
+    put:
+      consumes:
+      - application/json
+      description: Update patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated patient data
+        in: body
+        name: patient
+        required: true
+        schema:
+          $ref: '#/definitions/models.DtoPatient'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Patient'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Update patient
+      tags:
+      - patients
+swagger: "2.0"
